@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Sarhay 🤍</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, #0f001f, #000);
+    transition: background 3s ease;
+}
+
+/* INTRO SCREEN */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 2s ease;
+}
+
+#intro h1 {
+    font-size: 40px;
+}
+
+#countdown {
+    font-size: 60px;
+    margin-top: 20px;
+}
+
+/* Stars */
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0,5;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* Sections */
+.section {
+    padding: 80px 20px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 2s forwards;
+    font-size: 20px;
+}
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 44px; }
+h2 { font-weight: 300; }
+
+/* Player */
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#playBtn { background: #ff4da6; color: white; }
+#pauseBtn { background: transparent; color: white; border: 1px solid white; }
+
+.progress-container {
+    width: 80%;
+    height: 8px;
+    background: rgba(255,255,255,0.3);
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #ff4da6;
+    border-radius: 10px;
+}
+
+footer {
+    padding: 40px;
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+.time { font-size: 14px; }
+
+/* Gallery */
+.gallery img {
+    width: 260px;
+    margin: 15px;
+    border-radius: 15px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff4da6;
+}
+
+/* Extra hidden section */
+#extra {
+    display: none;
+    margin-top: 40px;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+}
+
+/* Final Message */
+#finalMessage {
+    font-size: 60px;
+    opacity: 0;
+    transition: opacity 4s ease;
+    margin-top: 120px;
+    text-shadow: 0 0 30px #ff4da6;
+}
+
+/* MENSAJE FINAL ROMÁNTICO */
+#amorInfinito {
+    font-size: 55px;
+    font-weight: bold;
+    margin: 150px 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #ff4da6, #ffffff, #ff4da6);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillo 6s infinite linear, flotar 4s ease-in-out infinite;
+    text-shadow: 0 0 25px rgba(255, 77, 166, 0.6);
+    position: relative;
+}
+
+/* Movimiento suave arriba y abajo */
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Brillo animado */
+@keyframes brillo {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+/* Corazones decorativos */
+.corazonFinal {
+    position: absolute;
+    font-size: 20px;
+    animation: girar 6s linear infinite;
+}
+
+@keyframes girar {
+    0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>❤️ Prepárate, mi amor ❤️</h1>
+    <div id="countdown">3</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="section">
+    <h1>❤️ Feliz cumpleaños, Sarhay ❤️</h1>
+    <h2>Hoy celebro tu vida… y que estés en la mía.</h2>
+
+    <button id="playBtn">▶️ Reproducir</button>
+    <button id="pauseBtn">⏸️ Pausar</button>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="time">
+        <span id="current">0:00</span> / <span id="duration">0:00</span>
+    </div>
+
+    <audio id="audio">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<div class="section gallery">
+    <h1>✨ Nuestros Momentos ✨</h1>
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+</div>
+
+<div class="section gallery">
+    <img src="foto6.jpg">
+    <img src="foto7.jpg">
+    <img src="foto8.jpg">
+</div>
+
+<div class="section">
+    <button onclick="mostrarExtra()">Descubrir más recuerdos 🤍</button>
+    <div id="extra">
+        <img src="foto4.jpg">
+        <img src="foto5.jpg">
+        <img src="foto9.jpg">
+        <img src="foto10.jpg">
+        <img src="foto11.jpg">
+
+    </div>
+</div>
+
+<div class="section">
+    <h1>Para ti, mi niña❤️</h1>
+    <p>Eres paz cuando todo es ruido.</p>
+    <p>Eres casa aunque estemos lejos.</p>
+    <p>Me muevo con Dios… pero también me muevo contigo.</p>
+    <p>Gracias por existir.</p>
+    <p>Te amo, mi reina.</p>
+    <p>— De tu novio, Iñigo </p>
+</div>
+
+<!-- MENSAJE FINAL ROMÁNTICO -->
+<div id="amorInfinito">
+    Te amo infinitamente, Sarhay ❤️
+</div>
+
+<script>
+/* INTRO COUNTDOWN */
+let count = 3;
+const countdown = document.getElementById("countdown");
+const intro = document.getElementById("intro");
+
+const timer = setInterval(() => {
+    count--;
+    countdown.textContent = count;
+    if(count === 0){
+        clearInterval(timer);
+        intro.style.opacity = "0";
+        setTimeout(()=> intro.style.display = "none",2000);
+    }
+},1000);
+
+/* AUDIO */
+const audio = document.getElementById("audio");
+const progress = document.getElementById("progress");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+const finalMessage = document.getElementById("finalMessage");
+
+document.getElementById("playBtn").addEventListener("click", function() {
+    audio.play();
+    document.body.style.background = "radial-gradient(circle, #33001a, #000)";
+});
+
+document.getElementById("pauseBtn").addEventListener("click", function() {
+    audio.pause();
+});
+
+audio.addEventListener("timeupdate", () => {
+    const percent = (audio.currentTime / audio.duration) * 100;
+    progress.style.width = percent + "%";
+    current.textContent = formatTime(audio.currentTime);
+    duration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("ended", () => {
+    finalMessage.style.opacity = 1;
+});
+
+function formatTime(time) {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60).toString().padStart(2, "0");
+    return minutes + ":" + seconds;
+}
+
+/* EXTRA SECTION */
+function mostrarExtra(){
+    document.getElementById("extra").style.display = "block";
+}
+
+/* STARS */
+for (let i = 0; i < 150; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    document.body.appendChild(star);
+}
+
+/* HEARTS */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+/* CORAZONES DEL MENSAJE FINAL */
+const mensaje = document.getElementById("amorInfinito");
+for (let i = 0; i < 6; i++) {
+    const heart = document.createElement("div");
+    heart.className = "corazonFinal";
+    heart.innerHTML = "🤍";
+    heart.style.top = "50%";
+    heart.style.left = "50%";
+    heart.style.animationDuration = (4 + i) + "s";
+    mensaje.appendChild(heart);
+}
+</script>
+
+<footer>
+    Que este sea solo el primero de muchos cumpleaños juntos ✨
+</footer>
+
+</body>
+</html>
